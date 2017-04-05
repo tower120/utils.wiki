@@ -11,4 +11,6 @@ PureFunction<int(float,float)> fn;
 fn = [](float f1, float f2){
     return f1+f2;
 };
+
+std::cout << fn(10,20);
 ```
