@@ -61,3 +61,69 @@ iterate({ utils::IterateDirection::Reverse(), [](int i) {
 ```
 
 </details>
+
+
+<details>
+  <summary>Performance Comparsion</summary>
+
+```C++
+#include <range/v3/view/all.hpp>
+#include <range/v3/view/iota.hpp>
+#include <range/v3/view/any_view.hpp>
+#include <range/v3/algorithm/for_each.hpp>
+
+const int list_size = 100'000;
+
+utils::RangeApplicator<const int&>::Applied testApplicator(const utils::RangeApplicator<const int&>& applicator) {
+	auto v = view::ints | view::take_exactly(list_size);
+	return applicator.apply_range(v);
+}
+
+int main()
+{	using namespace std;
+	using namespace std::chrono;
+
+	{
+		using namespace ranges;
+		high_resolution_clock::time_point t1 = high_resolution_clock::now();
+
+		int sum = 0;
+		any_view<int> v = view::ints | view::take_exactly(list_size);
+		ranges::for_each(v, [&](int i){
+			sum += i;
+		});
+
+		high_resolution_clock::time_point t2 = high_resolution_clock::now();
+		auto duration = duration_cast<microseconds>(t2 - t1).count();
+		cout << "any_view: " << duration << std::endl;
+
+		std::cout << sum << std::endl;
+	}
+
+
+	{
+		high_resolution_clock::time_point t1 = high_resolution_clock::now();
+
+		int sum = 0;
+		testApplicator([&](int i) {
+			sum += i;
+		});
+
+		high_resolution_clock::time_point t2 = high_resolution_clock::now();
+		auto duration = duration_cast<microseconds>(t2 - t1).count();
+		cout << "Applicator: " << duration << std::endl;
+
+		std::cout << sum << std::endl;
+	}
+
+	return 0;
+}
+```
+Output:
+```
+any_view: 1339
+Applicator: 189
+```
+
+Approx. 7-9 times faster 
+</details>
