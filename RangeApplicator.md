@@ -30,7 +30,7 @@ struct Concrete : IWidgetComposition{
 ```
 
 Pay attention to returned type `Applied` - this allow you to be sure that you didn't forget to call `apply_range`.
-Applicable collection/range should be Bidirectional iterable.
+Applicable collection/range should be Bidirectional iterable for `apply_range(Range&&)`.
 
 
 <details>
