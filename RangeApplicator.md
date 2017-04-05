@@ -38,7 +38,9 @@ Applicable collection/range should be Bidirectional iterable.
 
 ```C++
 utils::RangeApplicator<int>::Applied iterate(const utils::RangeApplicator<int>& applicator) {
+	using namespace ranges;
 	using namespace utils::IterateDirection;
+
 	return applicator.apply_match(
 		[](Forward) {
 			return view::all(list);
