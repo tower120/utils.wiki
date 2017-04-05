@@ -4,7 +4,7 @@ defined in `RangeApplicator.h`
 
 You need type erased range/iterators? Like [boost::any_range](http://www.boost.org/doc/libs/1_54_0/libs/range/doc/html/range/reference/ranges/any_range.html), or [ranges::views::any_view](https://ericniebler.github.io/range-v3/structranges_1_1v3_1_1any__view.html)? But want them as efficient as possible (no heap allocation, as less virtual calls as possible).
 
-`RangeApplicator` allow to iterate items in collection with just one virtual call per iteration (instead at least 3 in boost::any_range) and no heap-allocation at all.
+`RangeApplicator` allow to iterate items in collection with just one virtual call per iteration (instead at least 3 in `boost::any_range`) and no heap-allocation at all.
 
 Example:
 ```C++
