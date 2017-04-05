@@ -2,7 +2,7 @@ class `utils::StackMemory<int maxSize, class BaseClass = void>`
 
 defined in `StackMemory.h`
 
-Allows to stored heap allocated object on stack (aka small buffer optimisation).
+Allows to store heap allocated object on stack (aka small buffer optimisation).
 ```C++
 StackMemory<maxSize> memory;
 StackMemory<maxSize, BaseClass> memory;     // provide additional type safety
