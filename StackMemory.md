@@ -22,6 +22,8 @@ struct Runnable{
 
 struct Widget{
     utils::StackMemory<40, Runnable> beforeDraw;
+    // instead of:
+    // Runnable* beforeDraw;
 
     template<class Callback>
     void registerCallback(Callback callback){
