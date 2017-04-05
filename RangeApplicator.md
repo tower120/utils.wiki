@@ -59,5 +59,3 @@ iterate({ utils::IterateDirection::Reverse(), [](int i) {
 ```
 
 </details>
-
-
