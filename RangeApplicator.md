@@ -32,6 +32,14 @@ struct Concrete : IWidgetComposition{
 Pay attention to returned type `Applied` - this allow you to be sure that you didn't forget to call `apply_range`.
 Applicable collection/range should be Bidirectional iterable for `apply_range(Range&&)`.
 
+It is possible to break iteration by returning `utils::FlowControl::Break` / `utils::FlowControl::Continue`:
+```
+iterate([](int i){
+    if (i > 2) return utils::FlowControl::Break;  // optional flow control
+    std::cout << i;
+    return utils::FlowControl::Continue;
+});
+```
 
 <details>
   <summary>More Complex example</summary>
@@ -53,7 +61,9 @@ utils::RangeApplicator<int>::Applied iterate(const utils::RangeApplicator<int>& 
 	return applicator.apply_range(list, view::reverse(list) );
 }
 iterate([](int i){
-	std::cout << i; 
+    if (i > 2) return utils::FlowControl::Break;  // optional flow control
+    std::cout << i;
+    return utils::FlowControl::Continue;
 });
 iterate({ utils::IterateDirection::Reverse(), [](int i) {
 	std::cout << i;
