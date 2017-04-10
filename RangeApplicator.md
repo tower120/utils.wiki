@@ -33,11 +33,12 @@ Pay attention to returned type `Applied` - this allow you to be sure that you di
 Applicable collection/range should be Bidirectional iterable for `apply_range(Range&&)`.
 
 It is possible to break iteration by returning `utils::FlowControl::Break` / `utils::FlowControl::Continue`:
-```
-iterate([](int i){
-    if (i > 2) return utils::FlowControl::Break;  // optional flow control
-    std::cout << i;
-    return utils::FlowControl::Continue;
+```C++
+using namespace utils::FlowControl;
+iterateWidgets([](IWidget* widget){
+    if (!widget) return Break;  // optional flow control
+    widget->draw();
+    return Continue;
 });
 ```
 
